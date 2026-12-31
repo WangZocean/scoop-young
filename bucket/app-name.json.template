@@ -1,63 +1,82 @@
+```json
 {
-    "##": "This file is a template. Fill the blanks and add or remove fields as necessary.",
-    "version": "",
-    "description": "",
-    "homepage": "",
-    "license": "",
-    "notes": "",
+    "version": "1.0.0",
+    "description": "Example application with Scoop persistent configuration",
+    "homepage": "https://example.com",
+    "license": "MIT",
+    "notes": [
+        "配置文件保存在 Scoop persist 目录中。",
+        "升级前请先退出软件，避免文件占用导致迁移失败。",
+        "请关闭软件内部自动更新，由 Scoop 统一管理软件版本。"
+    ],
+
     "architecture": {
         "64bit": {
-            "url": "",
-            "hash": ""
+            "url": "https://example.com/example.zip",
+            "hash": "填写64位SHA256"
         },
         "32bit": {
-            "url": "",
-            "hash": ""
+            "url": "https://example.com/example-x86.zip",
+            "hash": "填写32位SHA256"
         },
         "arm64": {
-            "url": "",
-            "hash": ""
+            "url": "https://example.com/example-arm64.zip",
+            "hash": "填写ARM64 SHA256"
         }
     },
-    "pre_install": "",
+
     "installer": {
-        "script": ""
+        "script": [
+            "$targetPath = Join-Path $env:APPDATA 'Example'",
+            "ensure $persist_dir | Out-Null",
+
+            "if (Test-Path -LiteralPath $targetPath) {",
+            "    $item = Get-Item -LiteralPath $targetPath -Force",
+            "    if ($item.LinkType -eq 'Junction') {",
+            "        Remove-Item -LiteralPath $targetPath -Force",
+            "    } else {",
+            "        Get-ChildItem -LiteralPath $targetPath -Force | ForEach-Object {",
+            "            $destination = Join-Path $persist_dir $_.Name",
+            "            if (-not (Test-Path -LiteralPath $destination)) {",
+            "                Move-Item -LiteralPath $_.FullName -Destination $persist_dir",
+            "            } else {",
+            "                throw \"配置迁移发生冲突，请手动处理：$($_.Name)\"",
+            "            }",
+            "        }",
+            "        Remove-Item -LiteralPath $targetPath -Force -Recurse",
+            "    }",
+            "}",
+
+            "New-Item -ItemType Junction -Path $targetPath -Target $persist_dir | Out-Null"
+        ]
     },
-    "post_install": [
-        "",
-        ""
-    ],
+
     "uninstaller": {
-        "script": ""
+        "script": [
+            "$targetPath = Join-Path $env:APPDATA 'Example'",
+            "if ((Test-Path -LiteralPath $targetPath) -and",
+            "    (Get-Item -LiteralPath $targetPath -Force).LinkType -eq 'Junction') {",
+            "    Remove-Item -LiteralPath $targetPath -Force",
+            "}"
+        ]
     },
-    "bin": "",
-    "env_add_path": [
-        "",
-        ""
-    ],
-    "persist": [
-        "",
-        ""
-    ],
+
     "checkver": {
-        "url": "",
-        "regex": ""
+        "github": "https://github.com/example/example"
     },
+
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": ""
+                "url": "https://example.com/example/$version/example.zip"
             },
             "32bit": {
-                "url": ""
+                "url": "https://example.com/example/$version/example-x86.zip"
             },
             "arm64": {
-                "url": ""
+                "url": "https://example.com/example/$version/example-arm64.zip"
             }
-        },
-        "hash": {
-            "url": "",
-            "regex": ""
         }
     }
 }
+```
