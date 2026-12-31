@@ -12,20 +12,32 @@
             "url": "https://github.com/fursonek/smooth/releases/download/v0.7.1/smooth.exe",
             "hash": "6dffd3ca52b0dbb9ea70efc86d2f6f89399670c76a97ab0f85f299c4136424d0",
             "bin": [
-                ["smooth.exe", "smooth"]
+                [
+                    "smooth.exe",
+                    "smooth"
+                ]
             ],
             "shortcuts": [
-                ["smooth.exe", "Smooth"]
+                [
+                    "smooth.exe",
+                    "Smooth"
+                ]
             ]
         },
         "arm64": {
             "url": "https://github.com/fursonek/smooth/releases/download/v0.7.1/smooth-arm64.exe",
             "hash": "fc9eb96f8df5fd26de44c559efa66b889602f4a3f59085d815d1c97b25693456",
             "bin": [
-                ["smooth-arm64.exe", "smooth"]
+                [
+                    "smooth-arm64.exe",
+                    "smooth"
+                ]
             ],
             "shortcuts": [
-                ["smooth-arm64.exe", "Smooth"]
+                [
+                    "smooth-arm64.exe",
+                    "Smooth"
+                ]
             ]
         }
     },
@@ -34,21 +46,32 @@
             "ensure \"$persist_dir\" | Out-Null",
             "$targetPath = \"$env:LOCALAPPDATA\\Smooth\"",
             "if (Test-Path $targetPath) {",
-            "    $linkType = (Get-Item -Path $targetPath -ErrorAction SilentlyContinue).LinkType",
-            "    if ($linkType -eq 'Junction') {",
-            "        Remove-Item -Path $targetPath -Force",
+            "    $item = Get-Item -LiteralPath $targetPath -Force",
+            "    if ($item.LinkType -eq 'Junction') {",
+            "        Remove-Item -LiteralPath $targetPath -Force",
             "    } else {",
-            "        if (-not (Test-Path \"$persist_dir\\*\")) {",
-            "            Get-ChildItem -Path $targetPath -Force | Move-Item -Destination $persist_dir -Force",
+            "        Get-ChildItem -LiteralPath $targetPath -Force | ForEach-Object {",
+            "            $destination = Join-Path $persist_dir $_.Name",
+            "            if (-not (Test-Path -LiteralPath $destination)) {",
+            "                Move-Item -LiteralPath $_.FullName -Destination $persist_dir",
+            "            } else {",
+            "                Write-Warning \"Existing persistent item skipped: $($_.Name)\"",
+            "            }",
             "        }",
-            "        Remove-Item -Path $targetPath -Force -Recurse",
+            "        Remove-Item -LiteralPath $targetPath -Force -Recurse",
             "    }",
             "}",
-            "New-Item \"$env:LOCALAPPDATA\\Smooth\" -ItemType Junction -Target \"$persist_dir\" | Out-Null"
+            "New-Item -Path $targetPath -ItemType Junction -Target $persist_dir | Out-Null"
         ]
     },
     "uninstaller": {
-        "script": "Remove-Item \"$env:LOCALAPPDATA\\Smooth\" -Force -ErrorAction 'SilentlyContinue'"
+        "script": [
+            "$targetPath = \"$env:LOCALAPPDATA\\Smooth\"",
+            "if ((Test-Path -LiteralPath $targetPath) -and",
+            "    (Get-Item -LiteralPath $targetPath -Force).LinkType -eq 'Junction') {",
+            "    Remove-Item -LiteralPath $targetPath -Force",
+            "}"
+        ]
     },
     "checkver": {
         "github": "https://github.com/fursonek/smooth"
