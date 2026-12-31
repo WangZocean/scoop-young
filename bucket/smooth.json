@@ -1,12 +1,15 @@
 {
     "version": "0.7.1",
     "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust.一个适用于Windows 11的任务栏、主面板、开始菜单和窗口切换器，用Rust编写。",
-    "notes": "强烈建议在 Settings → About 中关闭内部更新检查，由 Scoop 统一管理版本。升级前请先退出 Smooth。",
+    "notes": [
+        "强烈建议在 Settings → About 中关闭内部更新检查，由 Scoop 统一管理版本。",
+        "升级前请先退出 Smooth。"
+    ],
     "homepage": "https://github.com/fursonek/smooth",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/fursonek/smooth/releases/download/v$version/smooth.exe",
+            "url": "https://github.com/fursonek/smooth/releases/download/v0.7.1/smooth.exe",
             "hash": "6dffd3ca52b0dbb9ea70efc86d2f6f89399670c76a97ab0f85f299c4136424d0",
             "bin": [
                 ["smooth.exe", "smooth"]
@@ -16,7 +19,7 @@
             ]
         },
         "arm64": {
-            "url": "https://github.com/fursonek/smooth/releases/download/v$version/smooth-arm64.exe",
+            "url": "https://github.com/fursonek/smooth/releases/download/v0.7.1/smooth-arm64.exe",
             "hash": "fc9eb96f8df5fd26de44c559efa66b889602f4a3f59085d815d1c97b25693456",
             "bin": [
                 ["smooth-arm64.exe", "smooth"]
