@@ -29,7 +29,12 @@
         "The search index, logs and downloaded updates in %LOCALAPPDATA%\\Arke are not persisted.",
         "Before updating, completely exit Arke to avoid file-locking issues.",
         "Disable automatic updates in Settings → About and updates. Use Scoop to manage versions.",
-        "Update with: scoop update arke"
+        "Update with: scoop update arke",
+        "Arke 的设置存储在 %APPDATA%\\Arke 中，并重定向到 Scoop 的 persist 目录。",
+        "%LOCALAPPDATA%\\Arke 中的搜索索引、日志和已下载的更新不会被持久化保存。",
+        "更新前，请完全退出 Arke，以避免文件锁定问题。",
+        "在 设置 → 关于和更新 中禁用自动更新。使用 Scoop 管理版本。",
+        "使用以下命令更新：scoop update arke"
     ],
 
     "installer": {
